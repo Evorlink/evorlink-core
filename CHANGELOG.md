@@ -10,3 +10,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Add
 
 - Initialize repository conventions and the directory layout.
+- Set up the C++23 build skeleton with Debug and Release CMake presets and vcpkg manifest integration.
