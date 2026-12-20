@@ -7,7 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Add
+### Added
 
 - Initialize repository conventions and the directory layout.
 - Set up the C++23 build skeleton with Debug and Release CMake presets and vcpkg manifest integration.
+- Add `evorlink-client` and `evorlink-server` command-line entry points with CLI11 help and argument error reporting.
