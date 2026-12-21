@@ -5,6 +5,8 @@
 
 #include <concepts>
 #include <cstdint>
+#include <string>
+#include <string_view>
 #include <type_traits>
 #include <utility>
 
@@ -44,9 +46,10 @@ class Error final
 {
 public:
     template <ErrorType E>
-    explicit Error(E code) noexcept
+    explicit Error(E code, std::string message = {}) noexcept
         : category_(ErrorTraits<E>::category)
         , code_(std::to_underlying(code))
+        , message_(std::move(message))
     {}
 
 public:
@@ -63,6 +66,12 @@ public:
     }
 
     [[nodiscard]]
+    auto message() const noexcept -> std::string_view
+    {
+        return message_;
+    }
+
+    [[nodiscard]]
     auto encode() const noexcept -> std::uint16_t
     {
         return static_cast<std::uint16_t>(category_) << 8 | code_;
@@ -71,6 +80,7 @@ public:
 private:
     ErrorCategory category_;
     std::uint8_t code_;
+    std::string message_;
 };
 
 } // namespace evorlink::common

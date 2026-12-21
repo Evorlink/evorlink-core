@@ -4,6 +4,7 @@
 #include <evorlink/logging/logging.hpp>
 
 #include <expected>
+#include <format>
 #include <limits>
 #include <memory>
 #include <utility>
@@ -76,41 +77,72 @@ auto from_spdlog_level(spdlog::level::level_enum level) noexcept -> Level
 auto Logging::initialize(const Config & config) -> common::Status
 {
     if (logger != nullptr) [[unlikely]] {
-        return std::unexpected(common::Error {LoggingErrorCode::AlreadyInitialized});
+        return std::unexpected(common::Error {
+            LoggingErrorCode::AlreadyInitialized,
+            "Logging is already initialized."
+        });
     }
 
     if (config.name.empty()) [[unlikely]] {
-        return std::unexpected(common::Error {LoggingErrorCode::EmptyName});
+        return std::unexpected(common::Error {
+            LoggingErrorCode::EmptyName,
+            "Logging name must be non-empty."
+        });
     }
 
     if (!config.console_enabled && !config.file_enabled) [[unlikely]] {
-        return std::unexpected(common::Error {LoggingErrorCode::NoSinkEnabled});
+        return std::unexpected(common::Error {
+            LoggingErrorCode::NoSinkEnabled,
+            "Logging must have at least one of console and file enabled."
+        });
     }
 
     if (config.file_enabled) {
         if (config.file_path.empty()) [[unlikely]] {
-            return std::unexpected(common::Error {LoggingErrorCode::EmptyFilePath});
+            return std::unexpected(common::Error {
+                LoggingErrorCode::EmptyFilePath,
+                "The log file path must not be empty when file logging is enabled."
+            });
         }
 
         if (config.max_file_size == 0) [[unlikely]] {
-            return std::unexpected(common::Error {LoggingErrorCode::InvalidMaxFileSize});
+            return std::unexpected(common::Error {
+                LoggingErrorCode::InvalidMaxFileSize,
+                "The maximum log file size must be at least 1 byte."
+            });
         }
 
         if (config.max_files > spdlog::sinks::rotating_file_sink_mt::MaxFiles) [[unlikely]] {
-            return std::unexpected(common::Error {LoggingErrorCode::InvalidMaxFiles});
+            return std::unexpected(common::Error {
+                LoggingErrorCode::InvalidMaxFiles,
+                std::format("The number of rotated log files must not exceed {}.",
+                            spdlog::sinks::rotating_file_sink_mt::MaxFiles)
+            });
         }
     }
 
     if (config.async_enabled) {
+        if (config.pool_size == 0) [[unlikely]] {
+            return std::unexpected(common::Error {
+                LoggingErrorCode::InvalidPoolSize,
+                "The async logging queue size must be at least 1."
+            });
+        }
+
         // spdlog reserves one extra slot in its circular queue.
-        // Reject SIZE_MAX to prevent overflow when computing pool_size + 1.
-        if (config.pool_size == 0 || config.pool_size == std::numeric_limits<std::size_t>::max()) [[unlikely]] {
-            return std::unexpected(common::Error {LoggingErrorCode::InvalidPoolSize});
+        if (config.pool_size == std::numeric_limits<std::size_t>::max()) [[unlikely]] {
+            return std::unexpected(common::Error {
+                LoggingErrorCode::InvalidPoolSize,
+                "The async logging queue size must be less than SIZE_MAX to reserve one extra slot."
+            });
         }
 
         // spdlog requires the thread count to be in the range [1, 1000].
         if (config.thread_count == 0 || config.thread_count > 1000) [[unlikely]] {
-            return std::unexpected(common::Error {LoggingErrorCode::InvalidThreadCount});
+            return std::unexpected(common::Error {
+                LoggingErrorCode::InvalidThreadCount,
+                "The async logging thread count must be in the range [1, 1000]."
+            });
         }
     }
 
