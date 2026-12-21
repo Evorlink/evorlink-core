@@ -32,3 +32,6 @@ _CPack_Packages/
 # Local presets.
 # Keep shared CMakePresets.json tracked.
 CMakeUserPresets.json
+
+# clangd
+.clangd
