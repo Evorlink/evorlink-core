@@ -15,3 +15,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Introduce shared error and result types for consistent error handling across modules.
 - Add a configurable logging module based on spdlog, supporting synchronous and asynchronous logging, log level filtering, console output, and rotating log files.
 - Extend shared error handling with diagnostic messages.
+- Add TOML-based configuration loading for client and server applications, including network and logging settings.
