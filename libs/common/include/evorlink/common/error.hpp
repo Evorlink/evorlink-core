@@ -20,6 +20,8 @@ enum class ErrorCategory : std::uint8_t
     Unknown = 0,
     Logging = 1,
     Config = 2,
+    Client = 3,
+    Server = 4,
 };
 
 // Traits for error types.

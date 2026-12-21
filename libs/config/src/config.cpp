@@ -174,6 +174,18 @@ auto load_logging(const toml::table & table) -> common::Result<LoggingConfig>
 
     LoggingConfig config;
 
+    const auto name_node = logging_node["name"];
+    if (name_node) {
+        auto name = name_node.value_exact<std::string>();
+        if (!name) [[unlikely]] {
+            return std::unexpected(common::Error {
+                ConfigErrorCode::InvalidFieldType,
+                "[logging].name must be a string."
+            });
+        }
+        config.name = std::move(*name);
+    }
+
     const auto level_node = logging_node["level"];
     if (level_node) {
         auto level = level_node.value_exact<std::string>();
@@ -186,7 +198,7 @@ auto load_logging(const toml::table & table) -> common::Result<LoggingConfig>
         if (!is_valid_level(*level)) [[unlikely]] {
             return std::unexpected(common::Error {
                 ConfigErrorCode::InvalidFieldValue,
-                "[logging].level must be off, trace, debug, info, warn, err, error or critical."
+                "[logging].level must be off, trace, debug, info, warn, err or critical."
             });
         }
         config.level = std::move(*level);
@@ -330,7 +342,7 @@ auto load_logging(const toml::table & table) -> common::Result<LoggingConfig>
         if (!is_valid_level(*flush_level)) [[unlikely]] {
             return std::unexpected(common::Error {
                 ConfigErrorCode::InvalidFieldValue,
-                "[logging].flush_level must be off, trace, debug, info, warn, err, error or critical."
+                "[logging].flush_level must be off, trace, debug, info, warn, err or critical."
             });
         }
         config.flush_level = std::move(*flush_level);

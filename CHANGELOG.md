@@ -18,3 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add TOML-based configuration loading for client and server applications, including network and logging settings.
 - Add string-to-log-level conversion and diagnostic error reporting for logging backend initialization failures.
 - Add a required `-c, --config` option to both client and server applications for loading TOML configuration files and initializing logging at startup.
+- Add client and server runtime libraries with Asio-based event loops and cooperative cancellation using `std::stop_token`.
+- Add graceful shutdown support for `SIGINT` and `SIGTERM` in both client and server applications.
+- Add configurable logger names through the `[logging].name` TOML setting.
+- Limit the asynchronous logging queue size to 1,048,576 entries.

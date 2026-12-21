@@ -1,5 +1,6 @@
 {
   "dependencies": [
+    "asio",
     "cli11",
     "spdlog",
     "tomlplusplus"

@@ -26,6 +26,8 @@ option(EVORLINK_CORE_BENCHMARKS "Build evorlink-core benchmarks" OFF)
 option(EVORLINK_CORE_EXAMPLES "Build evorlink-core examples" OFF)
 option(EVORLINK_CORE_APPS "Build evorlink-core apps" OFF)
 
+find_package(asio CONFIG REQUIRED)
+
 # Build libs
 add_subdirectory(libs)
 

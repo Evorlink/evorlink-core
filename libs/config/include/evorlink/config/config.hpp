@@ -21,6 +21,7 @@ struct NetworkConfig
 
 struct LoggingConfig
 {
+    std::string name {"evorlink"};
     std::string level {"info"};
     bool async_enabled {false};
     bool console_enabled {true};

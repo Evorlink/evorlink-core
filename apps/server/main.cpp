@@ -3,20 +3,26 @@
 
 #include <cstdlib>
 #include <iostream>
+#include <exception>
+#include <stop_token>
 #include <string>
+#include <utility>
 
-
+#include <asio/io_context.hpp>
 #include <CLI/CLI.hpp>
 
 #include <evorlink/config/config.hpp>
 #include <evorlink/logging/logging.hpp>
+#include <evorlink/server/server.hpp>
+
+#include "../common/signals.hpp"
 
 int main(int argc, char ** argv)
 {
     CLI::App app{"Evorlink server"};
 
     std::string config_file_path;
-    app.add_option("-c,--config", config_file_path, "Path to the server configuration file.")->required();
+    app.add_option("-c,--config", config_file_path, "Path to the server configuration file")->required();
 
     CLI11_PARSE(app, argc, argv);
 
@@ -27,6 +33,7 @@ int main(int argc, char ** argv)
     }
 
     evorlink::logging::Config logging_config {
+        .name = server_config->logging.name,
         .level = evorlink::logging::from_string(server_config->logging.level),
         .async_enabled = server_config->logging.async_enabled,
         .console_enabled = server_config->logging.console_enabled,
@@ -44,7 +51,25 @@ int main(int argc, char ** argv)
         return EXIT_FAILURE;
     }
 
+    int exit_code = EXIT_SUCCESS;
+
+    try {
+        asio::io_context io;
+        std::stop_source stop_source;
+        evorlink::server::Server server {std::move(*server_config), io};
+
+        auto status = evorlink::apps::run_with_signals(io, server, stop_source);
+        if (!status) [[unlikely]] {
+            const auto & error = status.error();
+            std::cerr << "Error: " << error.encode() << ". " << error.message() << '\n';
+            exit_code = EXIT_FAILURE;
+        }
+    } catch (const std::exception & e) {
+        std::cerr << "Error: " << e.what() << '\n';
+        exit_code = EXIT_FAILURE;
+    }
+
     evorlink::logging::Logging::shutdown();
 
-    return EXIT_SUCCESS;
+    return exit_code;
 }

@@ -3,10 +3,8 @@
 
 #include <evorlink/logging/logging.hpp>
 
-#include <cstddef>
 #include <expected>
 #include <format>
-#include <limits>
 #include <memory>
 #include <string_view>
 #include <system_error>
@@ -133,11 +131,11 @@ auto Logging::initialize(const Config & config) -> common::Status
             });
         }
 
-        // spdlog reserves one extra slot in its circular queue.
-        if (config.pool_size == std::numeric_limits<std::size_t>::max()) [[unlikely]] {
+        // A suitable value, can be increased in extreme cases.
+        if (config.pool_size > 1024 * 1024) [[unlikely]] {
             return std::unexpected(common::Error {
                 LoggingErrorCode::InvalidPoolSize,
-                "The async logging queue size must be less than SIZE_MAX to reserve one extra slot."
+                std::format("The async logging queue size must not exceed {}.", 1024 * 1024)
             });
         }
 
