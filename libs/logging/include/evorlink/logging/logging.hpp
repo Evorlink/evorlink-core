@@ -27,6 +27,28 @@ enum class Level : std::uint8_t
     Critical,
 };
 
+[[nodiscard]]
+constexpr auto from_string(std::string_view level) noexcept -> Level
+{
+    if (level == "off") {
+        return Level::Off;
+    } else if (level == "trace") {
+        return Level::Trace;
+    } else if (level == "debug") {
+        return Level::Debug;
+    } else if (level == "info") {
+        return Level::Info;
+    } else if (level == "warn") {
+        return Level::Warn;
+    } else if (level == "err") {
+        return Level::Err;
+    } else if (level == "critical") {
+        return Level::Critical;
+    } else {
+        return Level::Off;
+    }
+}
+
 struct Config
 {
     std::string name {"evorlink"};
@@ -58,8 +80,9 @@ public:
 
 public:
     // Initializes the logging system with the specified configuration.
-    // Returns an error for invalid configuration or repeated initialization.
-    // Exceptions from backend initialization may propagate to the caller.
+    // Returns an error for invalid configuration, repeated initialization,
+    // or backend initialization failure.
+    // Unexpected exceptions may propagate to the caller.
     [[nodiscard]]
     static auto initialize(const Config & config) -> common::Status;
 

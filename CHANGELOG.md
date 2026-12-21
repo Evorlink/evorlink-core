@@ -16,3 +16,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a configurable logging module based on spdlog, supporting synchronous and asynchronous logging, log level filtering, console output, and rotating log files.
 - Extend shared error handling with diagnostic messages.
 - Add TOML-based configuration loading for client and server applications, including network and logging settings.
+- Add string-to-log-level conversion and diagnostic error reporting for logging backend initialization failures.
+- Add a required `-c, --config` option to both client and server applications for loading TOML configuration files and initializing logging at startup.

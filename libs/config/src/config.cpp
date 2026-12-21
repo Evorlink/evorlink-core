@@ -14,6 +14,7 @@
 #include <toml++/toml.hpp>
 
 #include <evorlink/common/error.hpp>
+#include <evorlink/common/result.hpp>
 #include <evorlink/config/config_error.hpp>
 
 namespace evorlink::config
@@ -79,7 +80,7 @@ auto is_valid_ipv4(std::string_view address) noexcept -> bool
 auto is_valid_level(std::string_view level) noexcept -> bool
 {
     return level == "off" || level == "trace" || level == "debug" || level == "info" ||
-           level == "warn" || level == "err" || level == "error" || level == "critical";
+           level == "warn" || level == "err" || level == "critical";
 }
 
 [[nodiscard]]

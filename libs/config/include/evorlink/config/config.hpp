@@ -30,7 +30,7 @@ struct LoggingConfig
     std::size_t max_files {3};
     std::size_t pool_size {8192};
     std::size_t thread_count {1};
-    std::string flush_level {"error"};
+    std::string flush_level {"err"};
 };
 
 struct ServerConfig

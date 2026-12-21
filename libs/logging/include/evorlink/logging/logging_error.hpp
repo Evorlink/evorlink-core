@@ -23,6 +23,9 @@ enum class LoggingErrorCode : std::uint8_t
     InvalidMaxFiles,
     InvalidPoolSize,
     InvalidThreadCount,
+
+    // Backend
+    BackendInitializationFailed,
 };
 
 } // namespace evorlink::logging

@@ -3,10 +3,13 @@
 
 #include <evorlink/logging/logging.hpp>
 
+#include <cstddef>
 #include <expected>
 #include <format>
 #include <limits>
 #include <memory>
+#include <string_view>
+#include <system_error>
 #include <utility>
 #include <vector>
 
@@ -17,6 +20,7 @@
 #include <spdlog/sinks/rotating_file_sink.h>
 
 #include <evorlink/common/error.hpp>
+#include <evorlink/common/result.hpp>
 #include <evorlink/logging/logging_error.hpp>
 
 namespace evorlink::logging
@@ -146,46 +150,58 @@ auto Logging::initialize(const Config & config) -> common::Status
         }
     }
 
-    std::vector<spdlog::sink_ptr> sinks;
+    try {
+        std::vector<spdlog::sink_ptr> sinks;
 
-    if (config.console_enabled) {
-        sinks.emplace_back(std::make_shared<spdlog::sinks::stdout_color_sink_mt>());
+        if (config.console_enabled) {
+            sinks.emplace_back(std::make_shared<spdlog::sinks::stdout_color_sink_mt>());
+        }
+
+        if (config.file_enabled) {
+            sinks.emplace_back(std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
+                config.file_path,
+                config.max_file_size,
+                config.max_files
+            ));
+        }
+
+        std::shared_ptr<spdlog::details::thread_pool> new_pool;
+        std::shared_ptr<spdlog::logger> new_logger;
+
+        if (config.async_enabled) {
+            new_pool = std::make_shared<spdlog::details::thread_pool>(config.pool_size, config.thread_count);
+            new_logger = std::make_shared<spdlog::async_logger>(
+                config.name,
+                sinks.begin(),
+                sinks.end(),
+                new_pool,
+                spdlog::async_overflow_policy::block
+            );
+        } else {
+            new_logger = std::make_shared<spdlog::logger>(
+                config.name,
+                sinks.begin(),
+                sinks.end()
+            );
+        }
+
+        new_logger->set_level(to_spdlog_level(config.level));
+        new_logger->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] [%n] [T%t] %v");
+        new_logger->flush_on(to_spdlog_level(config.flush_level));
+
+        logger = std::move(new_logger);
+        async_pool = std::move(new_pool);
+    } catch (const spdlog::spdlog_ex & e) {
+        return std::unexpected(common::Error {
+            LoggingErrorCode::BackendInitializationFailed,
+            e.what()
+        });
+    } catch (const std::system_error & e) {
+        return std::unexpected(common::Error {
+            LoggingErrorCode::BackendInitializationFailed,
+            e.what()
+        });
     }
-
-    if (config.file_enabled) {
-        sinks.emplace_back(std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
-            config.file_path,
-            config.max_file_size,
-            config.max_files
-        ));
-    }
-
-    std::shared_ptr<spdlog::details::thread_pool> new_pool;
-    std::shared_ptr<spdlog::logger> new_logger;
-
-    if (config.async_enabled) {
-        new_pool = std::make_shared<spdlog::details::thread_pool>(config.pool_size, config.thread_count);
-        new_logger = std::make_shared<spdlog::async_logger>(
-            config.name,
-            sinks.begin(),
-            sinks.end(),
-            new_pool,
-            spdlog::async_overflow_policy::block
-        );
-    } else {
-        new_logger = std::make_shared<spdlog::logger>(
-            config.name,
-            sinks.begin(),
-            sinks.end()
-        );
-    }
-
-    new_logger->set_level(to_spdlog_level(config.level));
-    new_logger->set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%^%l%$] [%n] [T%t] %v");
-    new_logger->flush_on(to_spdlog_level(config.flush_level));
-
-    logger = std::move(new_logger);
-    async_pool = std::move(new_pool);
 
     return {};
 }
