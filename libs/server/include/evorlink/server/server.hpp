@@ -5,10 +5,12 @@
 
 #include <stop_token>
 
+#include <asio/awaitable.hpp>
 #include <asio/io_context.hpp>
 
 #include <evorlink/common/result.hpp>
 #include <evorlink/config/config.hpp>
+#include <evorlink/transport/udp_socket.hpp>
 
 namespace evorlink::server
 {
@@ -27,8 +29,16 @@ public:
     auto run(std::stop_token stop_token) -> common::Status;
 
 private:
+    [[nodiscard]]
+    auto receive_loop() -> asio::awaitable<common::Status>;
+
+    auto stop() noexcept -> void;
+
+private:
     config::ServerConfig config_;
     asio::io_context & io_;
+    transport::UdpSocket socket_;
+    bool stopping_ {false};
 };
 
 } // namespace evorlink::server

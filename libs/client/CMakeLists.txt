@@ -16,6 +16,7 @@ target_link_libraries(evorlink-client
         asio::asio
         evorlink::common
         evorlink::config
+        evorlink::transport
     PRIVATE
         evorlink::logging
 )

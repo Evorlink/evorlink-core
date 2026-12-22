@@ -1,0 +1,20 @@
+# Local UDP echo client. Run from the repository root.
+[network]
+# Destination of the echo request. The OS assigns the client's local port.
+address = "127.0.0.1"
+port = 7122
+
+[logging]
+name = "evorlink-client"
+level = "debug"
+flush_level = "info"
+console_enabled = true
+file_enabled = true
+file_path = "build/logs/evorlink-client.log"
+max_file_size = 10_485_760  # 10 MiB
+max_files = 3
+
+# pool_size and thread_count apply only to asynchronous logging.
+async_enabled = false
+pool_size = 8192
+thread_count = 1
