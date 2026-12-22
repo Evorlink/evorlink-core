@@ -24,3 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Limit the asynchronous logging queue size to 1,048,576 entries.
 - Add an Asio-based UDP transport module with asynchronous datagram sending and receiving, endpoint management, and socket lifecycle management.
 - Add local client and server TOML configurations for UDP communication testing.
+- Integrate asynchronous UDP communication into the client and server runtimes.
+- Add UDP echo request and response validation with client-side timeout handling.

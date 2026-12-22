@@ -13,6 +13,8 @@ namespace evorlink::client
 enum class ClientErrorCode : std::uint8_t
 {
     InvalidStopToken = 1,
+    InvalidRuntimeState,
+    EchoTimeout,
 };
 
 } // namespace evorlink::client

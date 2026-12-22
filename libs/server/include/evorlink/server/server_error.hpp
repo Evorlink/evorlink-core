@@ -13,6 +13,7 @@ namespace evorlink::server
 enum class ServerErrorCode : std::uint8_t
 {
     InvalidStopToken = 1,
+    InvalidRuntimeState,
 };
 
 } // namespace evorlink::server
