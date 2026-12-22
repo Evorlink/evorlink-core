@@ -23,3 +23,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add configurable logger names through the `[logging].name` TOML setting.
 - Limit the asynchronous logging queue size to 1,048,576 entries.
 - Add an Asio-based UDP transport module with asynchronous datagram sending and receiving, endpoint management, and socket lifecycle management.
+- Add local client and server TOML configurations for UDP communication testing.
