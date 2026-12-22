@@ -22,6 +22,7 @@ enum class ErrorCategory : std::uint8_t
     Config = 2,
     Client = 3,
     Server = 4,
+    Transport = 5,
 };
 
 // Traits for error types.
