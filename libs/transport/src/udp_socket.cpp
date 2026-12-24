@@ -3,6 +3,7 @@
 
 #include <evorlink/transport/udp_socket.hpp>
 
+#include <array>
 #include <expected>
 #include <utility>
 
@@ -77,21 +78,31 @@ auto UdpSocket::receive_from(std::span<std::byte> buffer) -> asio::awaitable<com
 {
     asio::ip::udp::endpoint sender;
 
-    auto [ec, bytes] = co_await socket_.async_receive_from(
+    // Some platforms silently discard excess bytes. One extra byte distinguishes
+    // an exact fit from overflow without copying the datagram.
+    std::byte overflow;
+    const std::array buffers {
         asio::buffer(buffer.data(), buffer.size()),
+        asio::buffer(&overflow, 1)
+    };
+
+    auto [ec, bytes] = co_await socket_.async_receive_from(
+        buffers,
         sender,
         asio::as_tuple(asio::use_awaitable)
     );
 
-    if (ec) [[unlikely]] {
+    if (ec && ec != asio::error::message_size) [[unlikely]] {
         co_return std::unexpected(common::Error {
             TransportErrorCode::ReceiveFailed,
             ec.message()
         });
     }
 
+    const bool truncated = ec == asio::error::message_size || bytes > buffer.size();
     co_return ReceiveResult {
-        .bytes_received = bytes,
+        .truncated = truncated,
+        .bytes_received = truncated ? 0 : bytes,
         .sender = std::move(sender)
     };
 }

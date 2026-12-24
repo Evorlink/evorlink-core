@@ -17,6 +17,8 @@ namespace evorlink::transport
 
 struct ReceiveResult
 {
+    // A truncated datagram is consumed but has no usable bytes.
+    bool truncated {false};
     std::size_t bytes_received;
     asio::ip::udp::endpoint sender;
 };

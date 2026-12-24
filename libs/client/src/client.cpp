@@ -56,7 +56,7 @@ auto Client::run(std::stop_token stop_token) -> common::Status
     if (stopping_ || io_.stopped()) [[unlikely]] {
         return std::unexpected(common::Error {
            ClientErrorCode::InvalidRuntimeState,
-           "Client cannot run in the current state." 
+           "Client cannot run in the current state."
         });
     }
 
@@ -147,7 +147,21 @@ auto Client::communication_loop() -> asio::awaitable<common::Status>
             co_return std::unexpected(std::move(received.error()));
         }
 
-        if (received->sender != server_endpoint_) {
+        if (received->sender != server_endpoint_) [[unlikely]] {
+            logging::Logging::warn(
+                "UDP echo received from unexpected source {}:{}. Discarding unexpected UDP datagram.",
+                received->sender.address().to_string(),
+                received->sender.port()
+            );
+
+            continue;
+        }
+
+        if (received->truncated) [[unlikely]] {
+            logging::Logging::warn(
+                "UDP echo truncated. Discarding truncated UDP datagram."
+            );
+
             continue;
         }
 

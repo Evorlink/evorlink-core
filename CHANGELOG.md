@@ -26,3 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add local client and server TOML configurations for UDP communication testing.
 - Integrate asynchronous UDP communication into the client and server runtimes.
 - Add UDP echo request and response validation with client-side timeout handling.
+
+### Fixed
+
+- Detect and discard truncated UDP datagrams in both client and server receive loops to prevent processing incomplete payloads.

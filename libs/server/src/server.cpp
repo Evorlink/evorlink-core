@@ -89,7 +89,7 @@ auto Server::run(std::stop_token stop_token) -> common::Status
     );
 
     logging::Logging::info(
-        "Evorlink server started. Listening: {}:{}.",
+        "Evorlink server started. Listening on {}:{}.",
         config_.network.address,
         config_.network.port
     );
@@ -120,6 +120,14 @@ auto Server::receive_loop() -> asio::awaitable<common::Status>
             co_return std::unexpected(
                 std::move(received.error())
             );
+        }
+
+        if (received->truncated) [[unlikely]] {
+            logging::Logging::warn(
+                "UDP echo truncated. Discarding truncated UDP datagram."
+            );
+
+            continue;
         }
 
         const auto payload = std::span {buffer}
