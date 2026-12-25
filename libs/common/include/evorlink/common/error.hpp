@@ -23,6 +23,7 @@ enum class ErrorCategory : std::uint8_t
     Client = 3,
     Server = 4,
     Transport = 5,
+    Io = 6,
 };
 
 // Traits for error types.
