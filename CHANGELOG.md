@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Integrate asynchronous UDP communication into the client and server runtimes.
 - Add UDP echo request and response validation with client-side timeout handling.
 - Add a binary I/O module with endian-aware encoding and decoding, bounded buffer operations, zero-copy byte views, and configurable decoding limits.
+- Add UDP v1 protocol wire frame with codec.
 
 ### Fixed
 
