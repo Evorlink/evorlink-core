@@ -2,6 +2,7 @@
   "dependencies": [
     "asio",
     "cli11",
+    "crc32c",
     "spdlog",
     "tomlplusplus"
   ]
