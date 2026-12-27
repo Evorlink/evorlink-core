@@ -3,7 +3,9 @@
 
 #pragma once
 
+#include <chrono>
 #include <cstddef>
+#include <optional>
 #include <span>
 
 #include <asio/any_io_executor.hpp>
@@ -39,6 +41,10 @@ public:
     [[nodiscard]]
     auto bind(asio::ip::udp::endpoint endpoint) -> common::Status;
 
+    // Maximum UDP payload on the current IPv4 path, excluding IP and UDP headers.
+    [[nodiscard]]
+    auto payload_budget(const asio::ip::udp::endpoint & destination) -> std::size_t;
+
     // The caller must keep the underlying data alive until the asynchronous operation completes.
     [[nodiscard]]
     auto send_to(
@@ -49,11 +55,18 @@ public:
     [[nodiscard]]
     auto receive_from(std::span<std::byte> buffer) -> asio::awaitable<common::Result<ReceiveResult>>;
 
+    // An empty result signals the absolute deadline. The losing operation has completed on return.
+    [[nodiscard]]
+    auto receive_until(std::span<std::byte> buffer, std::chrono::steady_clock::time_point deadline)
+        -> asio::awaitable<common::Result<std::optional<ReceiveResult>>>;
+
     [[nodiscard]]
     auto local_endpoint() const -> common::Result<asio::ip::udp::endpoint>;
 
     [[nodiscard]]
     auto is_open() const noexcept -> bool;
+
+    auto cancel() noexcept -> void;
 
     auto close() noexcept -> void;
 
