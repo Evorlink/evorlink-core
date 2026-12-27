@@ -38,10 +38,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add a shared IPv4 data plane with per-peer session selection, source authorization and dynamic tunnel MTU adjustment.
 - Add offline configuration checks with `--check-config`, automatic client reconnection and session rekeying.
 
+### Fixed
+
+- Detect and discard truncated UDP datagrams in both client and server receive loops to prevent processing incomplete payloads.
+
 ### Changed
 
 - Replace the UDP echo applications with a Linux IPv4 VPN client and server. Both require `[identity]` and `[tunnel]` settings and access to a TUN device for normal operation.
 
-### Fixed
+### Removed
 
-- Detect and discard truncated UDP datagrams in both client and server receive loops to prevent processing incomplete payloads.
+- Remove unused protocol handshake state headers that were superseded by the session handshake state machines.
