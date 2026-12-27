@@ -26,6 +26,7 @@ enum class ErrorCategory : std::uint8_t
     Io = 6,
     Protocol = 7,
     Crypto = 8,
+    Platform = 9,
 };
 
 // Traits for error types.

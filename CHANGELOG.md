@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add handshake codecs, address verification cookies, authenticated handshake results and session key derivation.
 - Add client and server handshake state machines, retransmissions, encrypted data, replay protection, keepalives and session expiry.
 - Support cancellable UDP receives with deadlines and use the IPv4 path MTU to estimate the UDP payload budget on Linux.
+- Add asynchronous Linux TUN packet I/O and support configuring IPv4 addresses, interface state and MTU.
 
 ### Fixed
 
