@@ -17,6 +17,9 @@
 #include <evorlink/common/result.hpp>
 #include <evorlink/config/config_error.hpp>
 
+#include "identity.hpp"
+#include "tunnel.hpp"
+
 namespace evorlink::config
 {
 
@@ -370,9 +373,28 @@ auto ConfigLoader::load_client(const std::filesystem::path & path) -> common::Re
         return std::unexpected(std::move(logging.error()));
     }
 
+    auto identity = detail::load_client_identity(*table, path.parent_path());
+    if (!identity) [[unlikely]] {
+        return std::unexpected(std::move(identity.error()));
+    }
+
+    if (table->contains("handshake")) [[unlikely]] {
+        return std::unexpected(common::Error {
+            ConfigErrorCode::InvalidConfig, "[handshake] is a server-only section."
+        });
+    }
+    auto tunnel = detail::load_tunnel(*table, [&](const crypto::PublicKey & key) {
+        return *identity && (*identity)->server_public_key == key;
+    });
+    if (!tunnel) [[unlikely]] {
+        return std::unexpected(std::move(tunnel.error()));
+    }
+
     return ClientConfig {
         .network = std::move(*network),
-        .logging = std::move(*logging)
+        .logging = std::move(*logging),
+        .identity = std::move(*identity),
+        .tunnel = std::move(*tunnel),
     };
 }
 
@@ -393,9 +415,28 @@ auto ConfigLoader::load_server(const std::filesystem::path & path) -> common::Re
         return std::unexpected(std::move(logging.error()));
     }
 
+    auto identity = detail::load_server_identity(*table, path.parent_path());
+    if (!identity) [[unlikely]] {
+        return std::unexpected(std::move(identity.error()));
+    }
+
+    auto handshake = detail::load_handshake(*table);
+    if (!handshake) [[unlikely]] {
+        return std::unexpected(std::move(handshake.error()));
+    }
+    auto tunnel = detail::load_tunnel(*table, [&](const crypto::PublicKey & key) {
+        return *identity && (*identity)->allowed_client_public_keys.contains(key);
+    });
+    if (!tunnel) [[unlikely]] {
+        return std::unexpected(std::move(tunnel.error()));
+    }
+
     return ServerConfig {
         .network = std::move(*network),
-        .logging = std::move(*logging)
+        .logging = std::move(*logging),
+        .identity = std::move(*identity),
+        .handshake = *handshake,
+        .tunnel = std::move(*tunnel),
     };
 }
 

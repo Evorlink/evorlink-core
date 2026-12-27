@@ -6,9 +6,13 @@
 #include <cstddef>
 #include <cstdint>
 #include <filesystem>
+#include <optional>
+#include <set>
 #include <string>
 
 #include <evorlink/common/result.hpp>
+#include <evorlink/crypto/types.hpp>
+#include <evorlink/tunnel/tunnel_options.hpp>
 
 namespace evorlink::config
 {
@@ -34,16 +38,38 @@ struct LoggingConfig
     std::string flush_level {"err"};
 };
 
+struct ServerIdentity
+{
+    crypto::SecretKey private_key;
+    std::set<crypto::PublicKey> allowed_client_public_keys;
+};
+
+struct ClientIdentity
+{
+    crypto::SecretKey private_key;
+    crypto::PublicKey server_public_key;
+};
+
+struct HandshakeConfig
+{
+    bool require_cookie {true};
+};
+
 struct ServerConfig
 {
     NetworkConfig network {};
     LoggingConfig logging {};
+    std::optional<ServerIdentity> identity {};
+    HandshakeConfig handshake {};
+    std::optional<tunnel::TunnelOptions> tunnel {};
 };
 
 struct ClientConfig
 {
     NetworkConfig network {};
     LoggingConfig logging {};
+    std::optional<ClientIdentity> identity {};
+    std::optional<tunnel::TunnelOptions> tunnel {};
 };
 
 class ConfigLoader final
