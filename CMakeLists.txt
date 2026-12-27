@@ -3,7 +3,7 @@ project(
     evorlink-core
     VERSION 0.1.0
     DESCRIPTION "An experimental VPN core built with modern C++23, focused on networking, protocol design, and performance engineering."
-    LANGUAGES CXX
+    LANGUAGES C CXX
 )
 
 # Set C++ standard to C++23.
