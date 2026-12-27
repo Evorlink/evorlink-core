@@ -19,6 +19,7 @@ target_link_libraries(evorlink-server
         evorlink::transport
     PRIVATE
         evorlink::logging
+        evorlink::runtime
 )
 
 set_target_properties(evorlink-server PROPERTIES

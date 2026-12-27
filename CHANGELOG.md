@@ -25,7 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add an Asio-based UDP transport module with asynchronous datagram sending and receiving, endpoint management, and socket lifecycle management.
 - Add local client and server TOML configurations for UDP communication testing.
 - Integrate asynchronous UDP communication into the client and server runtimes.
-- Add UDP echo request and response validation with client-side timeout handling.
 - Add a binary I/O module with endian-aware encoding and decoding, bounded buffer operations, zero-copy byte views, and configurable decoding limits.
 - Add UDP v1 protocol wire frame with codec.
 - Add UDP v1 control message codecs with length checks, extension validation and CRC32C support.
@@ -37,6 +36,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Validate IPv4 packets and map disjoint address prefixes to peer public keys for outbound selection and inbound source checks.
 - Load X25519 identities, server cookie policy, tunnel settings, routes and per-peer IP permissions from TOML.
 - Add a shared IPv4 data plane with per-peer session selection, source authorization and dynamic tunnel MTU adjustment.
+- Add offline configuration checks with `--check-config`, automatic client reconnection and session rekeying.
+
+### Changed
+
+- Replace the UDP echo applications with a Linux IPv4 VPN client and server. Both require `[identity]` and `[tunnel]` settings and access to a TUN device for normal operation.
 
 ### Fixed
 
