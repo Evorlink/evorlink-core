@@ -33,9 +33,9 @@ constexpr auto trailer_length(PacketType type) noexcept -> std::size_t
 [[nodiscard]]
 constexpr auto packet_size(const FixedHeader & header) noexcept -> std::size_t
 {
-    return static_cast<std::size_t>(header.header_length) +
-            static_cast<std::size_t>(header.payload_length) +
-            trailer_length(header.type);
+    return static_cast<std::size_t>(header.header_length)
+         + static_cast<std::size_t>(header.payload_length)
+         + trailer_length(header.type);
 }
 
 struct PacketView

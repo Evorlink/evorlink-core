@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add UDP v1 protocol wire frame with codec.
 - Add UDP v1 control message codecs with length checks, extension validation and CRC32C support.
 - Add libsodium-backed cryptographic operations, move-only secret keys and a Noise-C adapter for Noise XK.
+- Add handshake codecs, address verification cookies, authenticated handshake results and session key derivation.
 
 ### Fixed
 
