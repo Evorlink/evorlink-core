@@ -11,11 +11,15 @@ target_sources(evorlink-config
             include/evorlink/config/config_error.hpp
     PRIVATE
         src/config.cpp
+        src/identity.cpp
+        src/tunnel.cpp
 )
 
 target_link_libraries(evorlink-config
     PUBLIC
         evorlink::common
+        evorlink::crypto
+        evorlink::tunnel
     PRIVATE
         tomlplusplus::tomlplusplus
 )

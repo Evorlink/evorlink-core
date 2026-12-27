@@ -14,7 +14,7 @@ enum class ClientErrorCode : std::uint8_t
 {
     InvalidStopToken = 1,
     InvalidRuntimeState,
-    EchoTimeout,
+    HandshakeRejected = 4,
 };
 
 } // namespace evorlink::client

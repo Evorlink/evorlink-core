@@ -2,6 +2,8 @@
   "dependencies": [
     "asio",
     "cli11",
+    "crc32c",
+    "libsodium",
     "spdlog",
     "tomlplusplus"
   ]

@@ -12,6 +12,13 @@
 #include <evorlink/config/config.hpp>
 #include <evorlink/transport/udp_socket.hpp>
 
+namespace evorlink::runtime
+{
+
+class DataPlane;
+
+} // namespace evorlink::runtime
+
 namespace evorlink::server
 {
 
@@ -30,15 +37,13 @@ public:
 
 private:
     [[nodiscard]]
-    auto receive_loop() -> asio::awaitable<common::Status>;
-
-    auto stop() noexcept -> void;
+    auto receive_loop(runtime::DataPlane & plane) -> asio::awaitable<common::Status>;
 
 private:
     config::ServerConfig config_;
     asio::io_context & io_;
     transport::UdpSocket socket_;
-    bool stopping_ {false};
+    bool started_ {false};
 };
 
 } // namespace evorlink::server

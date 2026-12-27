@@ -24,12 +24,28 @@ int main(int argc, char ** argv)
     std::string config_file_path;
     app.add_option("-c,--config", config_file_path, "Path to the client configuration file")->required();
 
+    bool check_config = false;
+    app.add_flag("--check-config", check_config, "Load the configuration and exit before opening a socket");
+
     CLI11_PARSE(app, argc, argv);
 
     auto client_config = evorlink::config::ConfigLoader::load_client(config_file_path);
     if (!client_config) [[unlikely]] {
         std::cerr << "Error: " << client_config.error().encode() << ". " << client_config.error().message() << '\n';
         return EXIT_FAILURE;
+    }
+
+    if (!client_config->identity) {
+        std::cerr << "Missing required [identity] configuration.\n";
+        return EXIT_FAILURE;
+    }
+    if (!client_config->tunnel) {
+        std::cerr << "Missing required [tunnel] configuration.\n";
+        return EXIT_FAILURE;
+    }
+    if (check_config) {
+        std::cout << "Configuration, identity and tunnel settings loaded.\n";
+        return EXIT_SUCCESS;
     }
 
     evorlink::logging::Config logging_config {

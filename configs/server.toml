@@ -1,8 +1,33 @@
-# Local UDP echo server. Run from the repository root.
+# Run from the repository root on the server host.
 [network]
-# Bind only to the IPv4 loopback interface.
-address = "127.0.0.1"
+# Bind the UDP listener on all IPv4 interfaces.
+address = "0.0.0.0"
 port = 7122
+
+# Required X25519 identity. Relative paths start at this TOML file's directory.
+# Each key is 64 hexadecimal digits. The private key file may end with one LF or CRLF.
+# Replace both public key placeholders with the same remote public key.
+# An empty allowed_client_public_keys array denies every client.
+[identity]
+private_key_file = "keys/server.key"
+allowed_client_public_keys = ["<64 hex digits>"]
+
+[handshake]
+require_cookie = true
+
+# Temporary IPv4 interface created at runtime.
+[tunnel]
+name = "evor0"
+address = "10.8.0.1/24"
+mtu = 1400
+
+[routing]
+routes = []  # The interface already covers 10.8.0.0/24.
+
+# Repeat this block for each client that may send IP traffic.
+[[peers]]
+public_key = "<64 hex digits from allowed_client_public_keys>"
+allowed_ips = ["10.8.0.2/32"]
 
 [logging]
 name = "evorlink-server"
