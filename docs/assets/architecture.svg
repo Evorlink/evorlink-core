@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="548" viewBox="0 0 1080 548"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Evorlink software architecture</title>
+  <desc id="desc">The client and server each run a control plane and a data plane. The control plane establishes sessions for the data plane. Both applications use the same tunnel, session, protocol, crypto and transport libraries.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#E6E5FF"/>
+      <stop offset=".5" stop-color="#F8FAFF"/>
+      <stop offset="1" stop-color="#D9F7FC"/>
+    </linearGradient>
+    <linearGradient id="link">
+      <stop stop-color="#5039DF"/>
+      <stop offset="1" stop-color="#00A8C6"/>
+    </linearGradient>
+    <style>
+      svg { font-family: "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #141C45 }
+      .app { font: bold 24px "Liberation Mono", monospace; fill: #FFF }
+      .heading { font-size: 26px; font-weight: bold }
+      .detail { font-size: 21px; fill: #3D4D6C }
+      .module { font: bold 23px "Liberation Mono", monospace }
+      .caption { font-size: 18px; font-weight: bold; letter-spacing: 2px; fill: #3D4D6C }
+    </style>
+  </defs>
+  <rect width="1080" height="548" fill="url(#paper)"/>
+
+  <!-- Each executable runs its own instance of the two logical planes. -->
+  <g id="applications">
+    <rect x="32" y="28" width="484" height="66" rx="14" fill="#402DCA"/>
+    <rect x="564" y="28" width="484" height="66" rx="14" fill="#00778E"/>
+    <g stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5" fill="none">
+      <path d="M127 50l11 11-11 11m17 0h12M659 50l11 11-11 11m17 0h12"/>
+    </g>
+    <text class="app" x="298" y="69">evorlink-client</text>
+    <text class="app" x="830" y="69">evorlink-server</text>
+    <path d="M274 94v18q0 10 10 10h512q10 0 10-10V94M540 122v28"
+          stroke="url(#link)" stroke-width="3" fill="none"/>
+    <circle cx="540" cy="122" r="6" fill="#306BD4"/>
+  </g>
+
+  <g id="runtime">
+    <rect x="32" y="150" width="1016" height="202" rx="20" fill="white" stroke="#CDD8EC" stroke-width="2"/>
+    <text class="caption" x="540" y="189">RUNTIME PER HOST</text>
+    <rect x="56" y="209" width="388" height="120" rx="14" fill="#F0EFFF"/>
+    <text class="heading" x="250" y="245" style="fill:#3725C8">Control plane</text>
+    <text class="detail" x="250" y="278">Handshake and authentication</text>
+    <text class="detail" x="250" y="307">Keepalives and rekeying</text>
+
+    <text class="detail" x="540" y="262">Sessions</text>
+    <rect x="444" y="280" width="182" height="4" fill="url(#link)"/>
+    <path d="M617 273l19 9-19 9Z" fill="#0097B5"/>
+
+    <rect x="636" y="209" width="388" height="120" rx="14" fill="#E0F8FC"/>
+    <text class="heading" x="830" y="245" style="fill:#006A80">Data plane</text>
+    <text class="detail" x="830" y="278">Peer selection and forwarding</text>
+    <text class="detail" x="830" y="307">Source checks and MTU updates</text>
+  </g>
+
+  <!-- Logical groups of shared code, not a build dependency graph. -->
+  <path d="M540 352V388" stroke="#6D85B8" stroke-width="3"/>
+  <g id="libraries">
+    <rect x="32" y="388" width="1016" height="132" rx="20" fill="white" stroke="#CDD8EC" stroke-width="2"/>
+    <text class="caption" x="540" y="424">SHARED LIBRARIES</text>
+    <path d="M236 442v58M436 442v58M644 442v58M844 442v58" stroke="#DFE5F3" stroke-width="2"/>
+    <g class="module">
+      <text x="134" y="463">tunnel</text>
+      <text x="336" y="463">session</text>
+      <text x="540" y="463">protocol</text>
+      <text x="744" y="463">crypto</text>
+      <text x="946" y="463">transport</text>
+    </g>
+    <g class="detail">
+      <text x="134" y="494">TUN and IPv4</text>
+      <text x="336" y="494">Session state</text>
+      <text x="540" y="494">Frame codecs</text>
+      <text x="744" y="494">Noise and AEAD</text>
+      <text x="946" y="494">UDP sockets</text>
+    </g>
+  </g>
+</svg>

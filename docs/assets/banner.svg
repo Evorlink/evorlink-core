@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1920" height="480" viewBox="0 0 1920 480" role="img" aria-labelledby="banner-title">
+  <title id="banner-title">Evorlink</title>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="0.25">
+      <stop stop-color="#E6E5FF"/>
+      <stop offset=".38" stop-color="#F8F9FF"/>
+      <stop offset=".64" stop-color="#F6FBFF"/>
+      <stop offset="1" stop-color="#D9F7FC"/>
+    </linearGradient>
+    <g id="flow" fill="none" stroke-width="1.6">
+      <path d="M-30 22 C282 22 24 498 616 498"/>
+      <path d="M-30 37 C264 37 24 498 581 498"/>
+      <path d="M-30 52 C246 52 24 498 546 498"/>
+      <path d="M-30 67 C228 67 24 498 511 498"/>
+      <path d="M-30 82 C210 82 24 498 476 498"/>
+      <path d="M-30 97 C192 97 24 498 441 498"/>
+      <path d="M-30 112 C174 112 24 498 406 498"/>
+      <path d="M-30 127 C156 127 24 498 371 498"/>
+      <path d="M-30 142 C138 142 24 498 336 498"/>
+      <path d="M-30 157 C120 157 24 498 301 498"/>
+      <path d="M-30 172 C102 172 24 498 266 498"/>
+      <path d="M-30 187 C84 187 24 498 231 498"/>
+      <path d="M-30 202 C66 202 24 498 196 498"/>
+      <path d="M-30 217 C48 217 24 498 161 498"/>
+      <path d="M-30 232 C30 232 24 498 126 498"/>
+    </g>
+
+    <!-- Interlocking rings from evorlink.svg, in the original 1000 × 1000 coordinates. -->
+    <clipPath id="evorlink-left" clipPathUnits="userSpaceOnUse">
+      <rect width="500" height="1000"/>
+    </clipPath>
+    <clipPath id="evorlink-right" clipPathUnits="userSpaceOnUse">
+      <rect x="500" width="500" height="1000"/>
+    </clipPath>
+    <mask id="evorlink-indigo-weave" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <rect width="1000" height="1000" fill="#fff"/>
+      <rect x="336" y="422" width="508" height="308" rx="154"
+            fill="none" stroke="#000" stroke-width="108" clip-path="url(#evorlink-left)"/>
+    </mask>
+    <mask id="evorlink-cyan-weave" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+      <rect width="1000" height="1000" fill="#fff"/>
+      <rect x="156" y="270" width="508" height="308" rx="154"
+            fill="none" stroke="#000" stroke-width="108" clip-path="url(#evorlink-right)"/>
+    </mask>
+  </defs>
+
+  <rect width="1920" height="480" fill="url(#paper)"/>
+  <use xlink:href="#flow" transform="scale(.9 1)" stroke="#5039DF" opacity=".19"/>
+  <use xlink:href="#flow" transform="translate(1920 480) scale(-.9 -1)" stroke="#00A8C6" opacity=".30"/>
+
+  <g id="logo" transform="translate(212 15) scale(.45)" fill="none" stroke-width="92">
+    <rect x="156" y="270" width="508" height="308" rx="154"
+          stroke="#3725C8" mask="url(#evorlink-indigo-weave)"/>
+    <rect x="336" y="422" width="508" height="308" rx="154"
+          stroke="#01B2D1" mask="url(#evorlink-cyan-weave)"/>
+  </g>
+
+  <!-- Outlined lettering keeps the lockup independent of installed fonts. -->
+  <g id="wordmark" transform="translate(698 152)" fill="#141C45">
+    <path d="M0 0 H120 V33 H37 V71 H111 V103 H37 V143 H122 V176 H0 Z"/>
+    <path d="M135 46 H174 L207 136 L240 46 H278 L226 176 H188 Z"/>
+    <path fill-rule="evenodd" d="M350 43 A68 68 0 1 0 350 179 A68 68 0 1 0 350 43 Z
+      M350 75 C331 75 318 90 318 111 S331 147 350 147 S382 132 382 111 S369 75 350 75 Z"/>
+    <path d="M440 46 H475 V71 Q489 41 524 44 V81 H518 Q476 81 476 126 V176 H440 Z"/>
+    <path d="M544 -6 H580 V176 H544 Z"/>
+    <circle cx="628" cy="6" r="21" fill="#01B2D1"/>
+    <path d="M610 46 H646 V176 H610 Z"/>
+    <path d="M675 46 H711 V63 Q726 43 752 43 C783 43 801 63 801 96 V176 H765 V102
+      Q765 75 740 75 C723 75 711 87 711 106 V176 H675 Z"/>
+    <path d="M829 -6 H865 V96 L913 46 H957 L905 100 L960 176 H917 L880 124 L865 139 V176 H829 Z"/>
+  </g>
+</svg>

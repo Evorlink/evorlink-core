@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1080" height="392" viewBox="0 0 1080 392" role="img" aria-labelledby="title desc">
+  <title id="title">Evorlink network topology</title>
+  <desc id="desc">The example client at 10.8.0.2 and server at 10.8.0.1 each use an evor0 TUN interface. The client connects to UDP port 7122 on the server. Encrypted traffic flows in both directions.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#E6E5FF"/>
+      <stop offset=".5" stop-color="#F8FAFF"/>
+      <stop offset="1" stop-color="#D9F7FC"/>
+    </linearGradient>
+    <linearGradient id="link">
+      <stop stop-color="#5039DF"/>
+      <stop offset="1" stop-color="#00A8C6"/>
+    </linearGradient>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; text-anchor: middle; fill: #141C45 }
+      .heading { font-size: 26px; font-weight: bold }
+      .label { font-size: 22px; fill: #3D4D6C }
+      .code { font: bold 22px "Liberation Mono", monospace }
+      .app { font: bold 23px "Liberation Mono", monospace; fill: white }
+    </style>
+    <g id="host">
+      <rect x="-166" y="30" width="332" height="332" rx="22" fill="white" stroke="#D1D9EF" stroke-width="2"/>
+      <path d="M-142 98H142" stroke="#DFE5F3" stroke-width="2"/>
+      <text class="label" y="135">Linux network stack</text>
+      <path d="M0 151v28m-6-22 6-6 6 6m-12 16 6 6 6-6M0 256v28m-6-22 6-6 6 6m-12 16 6 6 6-6"
+            fill="none" stroke="#7684A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="label" y="210">evor0 · TUN</text>
+    </g>
+  </defs>
+
+  <rect width="1080" height="392" fill="url(#paper)"/>
+  <!-- Two directions of the same UDP tunnel. -->
+  <path d="M332 312H748M332 332H748" fill="none" stroke="url(#link)" stroke-width="4"/>
+  <path d="M674 302l19 10-19 10z" fill="#0097B5"/>
+  <path d="M406 322l-19 10 19 10z" fill="#5039DF"/>
+  <g id="client" transform="translate(198 0)">
+    <use xlink:href="#host"/>
+    <g fill="none" stroke="#432DD0" stroke-width="3" stroke-linejoin="round">
+      <rect x="-100" y="51" width="34" height="23" rx="3"/>
+      <path d="M-100 74l-5 6h44l-5-6"/>
+    </g>
+    <text class="heading" x="29" y="74">Client host</text>
+    <text class="code" y="241" style="fill:#3725C8">10.8.0.2/24</text>
+    <rect x="-148" y="296" width="296" height="51" rx="11" fill="#402DCA"/>
+    <path d="M148 312h19m-19 20h19" stroke="#5039DF" stroke-width="4"/>
+    <text class="app" y="329">evorlink-client</text>
+  </g>
+  <g id="server" transform="translate(882 0)">
+    <use xlink:href="#host"/>
+    <g fill="none" stroke="#007F98" stroke-width="3">
+      <rect x="-100" y="50" width="35" height="13" rx="3"/>
+      <rect x="-100" y="69" width="35" height="13" rx="3"/>
+      <path d="M-94 56.5h5m-5 19h5"/>
+    </g>
+    <text class="heading" x="29" y="74">Server host</text>
+    <text class="code" y="241" style="fill:#00718A">10.8.0.1/24</text>
+    <rect x="-148" y="296" width="296" height="51" rx="11" fill="#00778E"/>
+    <path d="M-148 312h-19m19 20h-19" stroke="#00A8C6" stroke-width="4"/>
+    <text class="app" y="329">evorlink-server</text>
+  </g>
+  <g id="tunnel" transform="translate(540 0)">
+    <g fill="none" stroke="url(#link)" stroke-width="2" opacity=".32">
+      <ellipse cy="114" rx="136" ry="42" transform="rotate(-17 0 114)"/>
+      <ellipse cy="114" rx="136" ry="42" transform="rotate(17 0 114)"/>
+      <ellipse cy="114" rx="136" ry="42"/>
+    </g>
+    <circle cx="-135" cy="114" r="6" fill="#5039DF"/>
+    <circle cx="115" cy="68" r="6" fill="#00A8C6"/>
+    <circle cy="114" r="54" fill="#F9FBFF" stroke="url(#link)" stroke-width="4"/>
+    <path d="M-16 111V98a16 16 0 0 1 32 0v13" fill="none" stroke="#141C45" stroke-width="6"/>
+    <rect x="-25" y="106" width="50" height="37" rx="7" fill="#141C45"/>
+    <circle cy="122" r="5" fill="white"/>
+    <path d="M0 122v10" stroke="white" stroke-width="4"/>
+    <text class="heading" y="219">Encrypted tunnel</text>
+    <text class="label" y="255">UDP · server port 7122</text>
+  </g>
+</svg>

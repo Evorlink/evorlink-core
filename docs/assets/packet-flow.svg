@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1080" height="516" viewBox="0 0 1080 516" role="img" aria-labelledby="title desc">
+  <title id="title">IPv4 data packet flow at either endpoint</title>
+  <desc id="desc">Outbound packets pass from TUN through destination lookup and encryption to UDP. Inbound packets pass a sequence number check before authentication. Only authenticated frames advance the replay window. The peer must be authorized for the source address before delivery to TUN.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".25">
+      <stop stop-color="#E6E5FF"/>
+      <stop offset=".5" stop-color="#F8FAFF"/>
+      <stop offset="1" stop-color="#D9F7FC"/>
+    </linearGradient>
+    <style>
+      svg { font-family: "Segoe UI", Arial, sans-serif; fill: #141C45; font-size: 22px }
+      .heading { font-size: 26px; font-weight: bold; fill: white }
+      .endpoint { font: bold 21px "Liberation Mono", monospace; text-anchor: middle; fill: white }
+      .numbers { font-size: 19px; font-weight: bold; text-anchor: middle; fill: white }
+    </style>
+    <g id="lane">
+      <rect width="496" height="460" rx="20" fill="white" stroke="#CDD8EC" stroke-width="2"/>
+      <path d="M0 20Q0 0 20 0H476Q496 0 496 20V68H0Z"/>
+      <path d="M38 107V416" stroke="currentColor" opacity=".36" stroke-width="3"/>
+      <circle cx="38" cy="107" r="17"/>
+      <circle cx="38" cy="159" r="17"/>
+      <circle cx="38" cy="211" r="17"/>
+      <circle cx="38" cy="263" r="17"/>
+      <circle cx="38" cy="315" r="17"/>
+      <circle cx="38" cy="367" r="17"/>
+      <circle cx="38" cy="419" r="17"/>
+      <g class="numbers">
+        <text x="38" y="114">1</text>
+        <text x="38" y="166">2</text>
+        <text x="38" y="218">3</text>
+        <text x="38" y="270">4</text>
+        <text x="38" y="322">5</text>
+        <text x="38" y="374">6</text>
+        <text x="38" y="426">7</text>
+      </g>
+      <path d="M383 34h28m-8-8 8 8-8 8" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </defs>
+  <rect width="1080" height="516" fill="url(#paper)"/>
+  <g id="outbound" transform="translate(32 28)">
+    <use xlink:href="#lane" fill="#402DCA" color="#402DCA"/>
+    <text class="heading" x="26" y="43">Outbound</text>
+    <text class="endpoint" x="348" y="41">TUN</text>
+    <text class="endpoint" x="446" y="41">UDP</text>
+    <text x="73" y="115">Read an IPv4 packet from TUN</text>
+    <text x="73" y="167">Validate IPv4 and check the MTU</text>
+    <text x="73" y="219">Match the destination to a peer</text>
+    <text x="73" y="271">Select a ready session</text>
+    <text x="73" y="323">Build the frame header</text>
+    <text x="73" y="375">Encrypt and authenticate the data</text>
+    <text x="73" y="427">Send the frame over UDP</text>
+  </g>
+  <g id="inbound" transform="translate(552 28)">
+    <use xlink:href="#lane" fill="#00778E" color="#00778E"/>
+    <text class="heading" x="26" y="43">Inbound</text>
+    <text class="endpoint" x="348" y="41">UDP</text>
+    <text class="endpoint" x="446" y="41">TUN</text>
+    <text x="73" y="115">Receive a UDP datagram</text>
+    <text x="73" y="167">Match the frame to a session</text>
+    <text x="73" y="219">Check the sequence number</text>
+    <text x="73" y="271">Authenticate and decrypt the data</text>
+    <text x="73" y="323">Update the replay window</text>
+    <text x="73" y="375">Verify the peer’s source IP</text>
+    <text x="73" y="427">Write the IPv4 packet to TUN</text>
+  </g>
+</svg>
